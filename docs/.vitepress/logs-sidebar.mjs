@@ -150,6 +150,10 @@ export const logsSidebar = [
       {
         "text": "2026-12-30 · PagedAttention、Continuous Batching 与异步架构",
         "link": "/logs/2026-12-30"
+      },
+      {
+        "text": "2026-12-31 · 为什么需要推理框架：四大痛点与解法",
+        "link": "/logs/2026-12-31"
       }
     ]
   }

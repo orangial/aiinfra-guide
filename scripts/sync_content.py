@@ -46,6 +46,7 @@ DAILY_LABELS = {
     "2026-12-26": "BlockManager 基础语法",
     "2026-12-28-29": "xxhash 前缀哈希与带宽延迟量级",
     "2026-12-30": "PagedAttention、Continuous Batching 与异步架构",
+    "2026-12-31": "为什么需要推理框架：四大痛点与解法",
 }
 
 PHASES = [
@@ -332,6 +333,57 @@ def sync_daily_logs() -> None:
         encoding="utf-8",
     )
     print(f"  wrote .vitepress/logs-sidebar.mjs ({len(ordered)} logs, {len(image_map)} images)")
+
+    # 自动生成时间线索引页，保证新增日报无需手动改表
+    def display_date(slug: str) -> str:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})-(\d{2})$", slug)
+        return f"{m.group(1)} ~ {m.group(2)}" if m else slug
+
+    index_lines = [
+        "# 学习日志（按日报时间线）",
+        "",
+        "这里保留每日学习日报的**原始顺序与结构**：理论理解、实操记录、踩坑与补充。"
+        "与按主题重写的模块文档不同，日报记录的是当时真实的思考过程和问题，"
+        "适合复盘「某个概念是怎么一步步搞懂的」。",
+        "",
+        "> 本页由 `scripts/sync_content.py` 根据日报自动生成，新增日报后重新运行同步脚本即可。",
+        "",
+    ]
+    for phase in PHASES:
+        items = phases.get(phase)
+        if not items:
+            continue
+        index_lines.extend(
+            [
+                f"## {phase}",
+                "",
+                "| 日期 | 主题 | 日报 |",
+                "| :--- | :--- | :--- |",
+            ]
+        )
+        for item in items:
+            index_lines.append(
+                f"| {display_date(item['slug'])} | {item['label']} | [查看](/logs/{item['slug']}) |"
+            )
+        index_lines.append("")
+    index_lines.extend(
+        [
+            "## 与主题文档的关系",
+            "",
+            "| 主题文档 | 对应日报阶段 |",
+            "| :--- | :--- |",
+            "| [CUDA 编程与算子优化](/cuda/) | 阶段一、阶段二、阶段三 |",
+            "| [mini-cuda-ops](/cuda/mini-cuda-ops) | 阶段二、阶段三 |",
+            "| [vLLM 从零实现](/inference/vllm/) | 阶段四（机制理解与源码对照） |",
+            "| [nano-vLLM 源码解读](/inference/nano-vllm) | 阶段三、阶段四 |",
+            "",
+            "::: tip 更新方式",
+            "在 Obsidian 写完新日报后，运行 `python scripts/sync_content.py`，"
+            "本页、侧边栏、日报页面与截图会自动同步；随后提交并推送到 GitHub 即可上线。",
+            ":::",
+        ]
+    )
+    write("logs/index.md", "\n".join(index_lines))
 
 
 def main() -> None:
