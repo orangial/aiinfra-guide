@@ -1,0 +1,58 @@
+:root {
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #3b82f6;
+  --vp-c-brand-3: #60a5fa;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #2563eb 10%, #7c3aed 55%, #06b6d4 95%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(124, 58, 237, 0.25));
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #60a5fa;
+  --vp-c-brand-2: #3b82f6;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.18);
+  --vp-home-hero-name-background: linear-gradient(120deg, #60a5fa 10%, #a78bfa 55%, #22d3ee 95%);
+}
+
+.VPHero .name {
+  letter-spacing: -0.02em;
+}
+
+.VPHero .text {
+  letter-spacing: -0.01em;
+}
+
+.VPHero .tagline {
+  line-height: 1.7;
+}
+
+.vp-doc h2 {
+  border-top: none;
+  padding-top: 8px;
+}
+
+.vp-doc table {
+  width: 100%;
+}
+
+.vp-doc code {
+  font-variant-ligatures: none;
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 10px;
+}
+
+/* 首页特性区（默认 features）在自定义模块区之前留出呼吸空间 */
+.VPHomeFeatures {
+  padding-bottom: 0 !important;
+}
+
+@media (min-width: 960px) {
+  .VPHero .container {
+    max-width: 1152px;
+  }
+}

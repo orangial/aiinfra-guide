@@ -1,0 +1,18 @@
+{
+  "name": "aiinfra-guide",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "AI Infra 手记：从 CUDA 算子到 vLLM 推理引擎的学习文档站",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@mdit/plugin-katex": "^1.2.1",
+    "katex": "^0.19.5",
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  }
+}
