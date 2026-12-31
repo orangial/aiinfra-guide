@@ -30,3 +30,5 @@ features:
 ---
 
 <ModuleGrid />
+
+<SkillMindMap />

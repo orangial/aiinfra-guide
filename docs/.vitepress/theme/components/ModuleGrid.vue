@@ -36,14 +36,16 @@ const modules = [
     title: '学习日志 · 按日报时间线',
     tag: '日报 · 复盘',
     desc: '按日期顺序保留 30 篇学习日报的原始记录：CUDA 入门、mini-cuda-ops 开发、nano-vLLM 阅读与推理引擎核心机制。',
-    meta: '30 篇 · 11-17 → 12-30',
+    meta: '31 篇 · 11-17 → 12-31',
     link: '/logs/',
     accent: 'rgba(236, 72, 153, 0.26)'
   }
 ]
 
 const updates = [
-  { date: '2026-12-30', title: '新增「学习日志」模块：30 篇日报按时间线顺序整理，支持公式与截图', link: '/logs/' },
+  { date: '2026-12-31', title: '新增算子学习路线思维导图：支持点击节点剪枝与折叠分支', link: '/' },
+  { date: '2026-12-31', title: '新增 12-31 日报：为什么需要推理框架，四大痛点与解法', link: '/logs/2026-12-31' },
+  { date: '2026-12-30', title: '新增「学习日志」模块：日报按时间线顺序整理，支持公式与截图', link: '/logs/' },
   { date: '2026-12-30', title: '站点上线：整理 CUDA 基础课、mini-cuda-ops 与 vLLM v0~v4 全部笔记', link: '/guide/changelog' },
   { date: '2026-12-29', title: 'vllm-v4 单机多卡并行：TP / PP / DP 实现与多进程 Worker', link: '/inference/vllm/v4' },
   { date: '2026-12-28', title: 'vllm-v3 单卡算子优化：三面拆分、CUDA Graph 与算子融合', link: '/inference/vllm/v3' }
